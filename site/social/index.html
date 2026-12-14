@@ -11,7 +11,7 @@
 </head><body>
 <div class="layout">
 <aside class="left">
-<a class="logo" href="./"><span class="logo-mark">c</span>carbyne</a>
+<a class="logo" href="./" aria-label="Carbyne home"><img src="./carbyne-wordmark.svg" alt="Carbyne"></a>
 <nav><button class="nav active" data-view="home"><i>⌂</i>Home</button><button class="nav" data-view="explore"><i>⌕</i>Explore</button><button class="nav" data-view="bookmarks"><i>♧</i>Bookmarks</button><button class="nav" data-view="profile"><i>◎</i>Profile</button></nav>
 <button class="post-cta" id="jumpCompose">Post <span>↗</span></button>
 <button class="account" id="accountButton"><span class="avatar" id="accountAvatar">C</span><span class="account-text"><b id="accountName">Guest</b><small id="accountHandle">Not signed in</small></span><span class="dots">···</span></button>
@@ -26,6 +26,6 @@
 <section class="panel"><h2>People to follow</h2><div id="suggestions"><p class="muted">Sign in to discover people.</p></div></section>
 <section class="panel about"><h2>Carbyne</h2><p>A place for your people, ideas, and updates.</p><small>© 2026 Carbyne</small></section></aside>
 </div>
-<div class="backdrop" id="authModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" data-close="authModal">×</button><div class="logo modal-logo"><span class="logo-mark">c</span>carbyne</div><h2 id="authTitle">Welcome to Carbyne</h2><p class="muted">Sign in with your Carbyne account.</p><form id="authForm"><label>Email<input id="authEmail" type="email" autocomplete="email" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label><button class="primary wide" id="authSubmit">Sign in</button></form><button class="text-button" id="authSwitch">New here? Create an account</button><p class="form-error" id="authError"></p></section></div>
+<div class="backdrop" id="authModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" data-close="authModal">×</button><div class="logo modal-logo"><img src="./carbyne-wordmark.svg" alt="Carbyne"></div><h2 id="authTitle">Welcome to Carbyne</h2><p class="muted">Sign in with your Carbyne account.</p><form id="authForm"><label>Email<input id="authEmail" type="email" autocomplete="email" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label><button class="primary wide" id="authSubmit">Sign in</button></form><button class="text-button" id="authSwitch">New here? Create an account</button><p class="form-error" id="authError"></p></section></div>
 <div class="backdrop" id="replyModal" hidden><section class="modal reply-modal"><button class="close" data-close="replyModal">×</button><h2>Reply</h2><textarea id="replyBody" maxlength="280" rows="4" placeholder="Write a reply…"></textarea><button class="primary wide" id="sendReply">Reply</button><p class="form-error" id="replyError"></p></section></div>
 </body></html>
