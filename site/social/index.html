@@ -7,22 +7,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js"></script>
+<script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script defer src="./app.js"></script>
 </head><body>
 <div class="layout">
 <aside class="left">
 <a class="logo" href="./" aria-label="Carbyne home"><img src="./carbyne-wordmark.svg" alt="Carbyne"></a>
-<nav><button class="nav active" data-view="home"><i>⌂</i>Home</button><button class="nav" data-view="explore"><i>⌕</i>Explore</button><button class="nav" data-view="bookmarks"><i>♧</i>Bookmarks</button><button class="nav" data-view="profile"><i>◎</i>Profile</button></nav>
+<nav><button class="nav active" data-view="home"><i data-lucide="house"></i><span>Home</span></button><button class="nav" data-view="explore"><i data-lucide="search"></i><span>Explore</span></button><button class="nav" data-view="bookmarks"><i data-lucide="bookmark"></i><span>Bookmarks</span></button><button class="nav" data-view="profile"><i data-lucide="user-round"></i><span>Profile</span></button></nav>
 <button class="post-cta" id="jumpCompose">Post <span>↗</span></button>
 <button class="account" id="accountButton"><span class="avatar" id="accountAvatar">C</span><span class="account-text"><b id="accountName">Guest</b><small id="accountHandle">Not signed in</small></span><span class="dots">···</span></button>
 </aside>
 <main class="main">
-<header class="header"><div><div class="kicker">CARBYNE SOCIAL</div><h1 id="pageTitle">Home</h1></div><span class="status"><i id="statusDot"></i><span id="statusText">Connecting</span></span></header>
+<header class="header"><h1 id="pageTitle">Home</h1></header>
 <div class="tabs" id="feedTabs"><button class="tab selected" data-feed="for-you">For you</button><button class="tab" data-feed="following">Following</button></div>
 <section class="composer" id="composer"><span class="avatar" id="composerAvatar">C</span><div class="compose-body"><textarea id="postBody" maxlength="280" rows="2" placeholder="What's happening?"></textarea><div class="compose-footer"><span id="charCount">0 / 280</span><button class="primary" id="publishPost" disabled>Post</button></div></div></section>
 <div id="notice" class="notice" hidden></div><section id="content" class="feed"><div class="loading"><span class="spinner"></span>Loading Carbyne…</div></section>
 </main>
-<aside class="right"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search Carbyne"></label>
+<aside class="right"><label class="search"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Search Carbyne"></label>
 <section class="panel"><h2>People to follow</h2><div id="suggestions"><p class="muted">Sign in to discover people.</p></div></section>
 <section class="panel about"><h2>Carbyne</h2><p>A place for your people, ideas, and updates.</p><small>© 2026 Carbyne</small></section></aside>
 </div>
