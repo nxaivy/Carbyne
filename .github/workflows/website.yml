@@ -22,9 +22,6 @@ on:
       - 'package-lock.json'
       - '.github/workflows/website.yml'
   workflow_dispatch:
-  # Temporary fallback: API-authored commits may not emit push workflow events.
-  schedule:
-    - cron: '*/5 * * * *'
 
 permissions:
   contents: read
