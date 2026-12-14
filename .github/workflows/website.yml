@@ -52,8 +52,8 @@ jobs:
         run: npm run validate
       - name: Build static site on GitHub Actions
         run: npm run build
-      - name: Publish maintenance landing page
-        run: cp maintenance/index.html dist/index.html
+      - name: Publish Carbyne Social website
+        run: cp -R site/social/. dist/
       - name: Upload prebuilt site
         uses: actions/upload-artifact@v4
         with:
