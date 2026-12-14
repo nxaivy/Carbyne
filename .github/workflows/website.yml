@@ -1,5 +1,4 @@
-name: Website — GitHub build and Netlify deploy
-# Netlify deployment workflow
+name: Website — build and deploy to GitHub Pages
 
 on:
   push:
@@ -25,9 +24,11 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: carbyne-website-${{ github.ref }}
+  group: carbyne-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -54,52 +55,20 @@ jobs:
         run: npm run build
       - name: Publish Carbyne Social website
         run: cp -R site/social/. dist/
-      - name: Upload prebuilt site
-        uses: actions/upload-artifact@v4
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: carbyne-website-dist
           path: dist/
-          if-no-files-found: error
-          retention-days: 14
 
-  deploy-production:
-    name: Deploy prebuilt files to Netlify production
+  deploy:
+    name: Deploy to GitHub Pages
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Download prebuilt site
-        uses: actions/download-artifact@v4
-        with:
-          name: carbyne-website-dist
-          path: dist
-      - name: Check deployment secrets
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-        run: |
-          test -n "$NETLIFY_AUTH_TOKEN" || { echo 'Missing NETLIFY_AUTH_TOKEN repository/environment secret.'; exit 1; }
-      - name: Diagnose Netlify site access
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-        run: |
-          status=$(curl -sS -o "$RUNNER_TEMP/netlify-site-check.json" -w "%{http_code}" \
-            -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
-            -H "Accept: application/json" \
-            "https://api.netlify.com/api/v1/sites/c7fad918-3ed1-43bc-81e4-8254de97bd87")
-          echo "Netlify site API status: $status"
-          if [ "$status" = "200" ]; then
-            echo "Token can read the target site."
-          else
-            echo "Token cannot read the target site. Response:"
-            cat "$RUNNER_TEMP/netlify-site-check.json"
-            exit 1
-          fi
-      - name: Deploy already-built output (no Netlify build)
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-        run: |
-          npx --yes netlify-cli@latest deploy \
-            --dir=dist \
-            --prod \
-            --site="c7fad918-3ed1-43bc-81e4-8254de97bd87" \
-            --message="GitHub Actions ${GITHUB_SHA}"
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
