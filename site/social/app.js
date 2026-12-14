@@ -3,6 +3,13 @@ const SUPABASE_URL="https://vezpcrvdswyvcwdzyxnr.supabase.co";
 const SUPABASE_KEY="sb_publishable_M--uSWMfn3aXRzCf_9DceA_M1ttIkz4";
 let db,session=null,profile=null,view="home",feed="for-you",replyPost=null,authMode="login",searchTerm="";
 const $=id=>document.getElementById(id);
+const menuButton=$("menuBtn");
+const closeMobileMenu=()=>{document.body.classList.remove("menu-open");menuButton?.setAttribute("aria-expanded","false")};
+menuButton?.addEventListener("click",()=>{document.body.classList.add("menu-open");menuButton.setAttribute("aria-expanded","true")});
+document.querySelector(".scrim")?.addEventListener("click",closeMobileMenu);
+document.querySelector(".left")?.addEventListener("click",e=>{if(e.target.closest("button,a"))closeMobileMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMobileMenu()});
+
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials=s=>(s||"C").trim().slice(0,1).toUpperCase();
