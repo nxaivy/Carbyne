@@ -22,6 +22,9 @@ on:
       - 'package-lock.json'
       - '.github/workflows/website.yml'
   workflow_dispatch:
+  # Temporary fallback: API-authored commits may not emit push workflow events.
+  schedule:
+    - cron: '*/5 * * * *'
 
 permissions:
   contents: read
@@ -65,7 +68,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'schedule' && github.ref == 'refs/heads/main')
     needs: build
     runs-on: ubuntu-latest
     environment:
