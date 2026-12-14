@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10"><meta name="description" content="Carbyne — your corner of the internet.">
+<title>Carbyne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js"></script>
+<script defer src="/app.js"></script>
+</head><body>
+<div class="layout">
+<aside class="left">
+<a class="logo" href="/"><span class="logo-mark">c</span>carbyne</a>
+<nav><button class="nav active" data-view="home"><i>⌂</i>Home</button><button class="nav" data-view="explore"><i>⌕</i>Explore</button><button class="nav" data-view="bookmarks"><i>♧</i>Bookmarks</button><button class="nav" data-view="profile"><i>◎</i>Profile</button></nav>
+<button class="post-cta" id="jumpCompose">Post <span>↗</span></button>
+<button class="account" id="accountButton"><span class="avatar" id="accountAvatar">C</span><span class="account-text"><b id="accountName">Guest</b><small id="accountHandle">Not signed in</small></span><span class="dots">···</span></button>
+</aside>
+<main class="main">
+<header class="header"><div><div class="kicker">CARBYNE SOCIAL</div><h1 id="pageTitle">Home</h1></div><span class="status"><i id="statusDot"></i><span id="statusText">Connecting</span></span></header>
+<div class="tabs" id="feedTabs"><button class="tab selected" data-feed="for-you">For you</button><button class="tab" data-feed="following">Following</button></div>
+<section class="composer" id="composer"><span class="avatar" id="composerAvatar">C</span><div class="compose-body"><textarea id="postBody" maxlength="280" rows="2" placeholder="What's happening?"></textarea><div class="compose-footer"><span id="charCount">0 / 280</span><button class="primary" id="publishPost" disabled>Post</button></div></div></section>
+<div id="notice" class="notice" hidden></div><section id="content" class="feed"><div class="loading"><span class="spinner"></span>Loading Carbyne…</div></section>
+</main>
+<aside class="right"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search Carbyne"></label>
+<section class="panel"><h2>People to follow</h2><div id="suggestions"><p class="muted">Sign in to discover people.</p></div></section>
+<section class="panel about"><h2>Carbyne</h2><p>A place for your people, ideas, and updates.</p><small>© 2026 Carbyne</small></section></aside>
+</div>
+<div class="backdrop" id="authModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="close" data-close="authModal">×</button><div class="logo modal-logo"><span class="logo-mark">c</span>carbyne</div><h2 id="authTitle">Welcome to Carbyne</h2><p class="muted">Sign in with your Carbyne account.</p><form id="authForm"><label>Email<input id="authEmail" type="email" autocomplete="email" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label><button class="primary wide" id="authSubmit">Sign in</button></form><button class="text-button" id="authSwitch">New here? Create an account</button><p class="form-error" id="authError"></p></section></div>
+<div class="backdrop" id="replyModal" hidden><section class="modal reply-modal"><button class="close" data-close="replyModal">×</button><h2>Reply</h2><textarea id="replyBody" maxlength="280" rows="4" placeholder="Write a reply…"></textarea><button class="primary wide" id="sendReply">Reply</button><p class="form-error" id="replyError"></p></section></div>
+</body></html>
