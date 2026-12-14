@@ -54,7 +54,9 @@ jobs:
       - name: Build static site on GitHub Actions
         run: npm run build
       - name: Publish Carbyne Social website
-        run: cp -R site/social/. dist/
+        run: |
+          cp -R site/social/. dist/
+          cp carbyne-wordmark.svg dist/carbyne-wordmark.svg
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
