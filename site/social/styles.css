@@ -14,7 +14,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .post-cta{display:flex;justify-content:center;width:225px;padding:15px;margin-top:12px;font-size:17px;flex:none}.post-cta .lucide{display:none}
 .account{margin-top:auto;display:flex;align-items:center;gap:12px;padding:10px;border-radius:99px;text-align:left}
 .account-text{display:grid}.account-text small,.suggestion small{color:var(--muted)}.dots{margin-left:auto}
-.avatar{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#333639;font-weight:700}
+.avatar{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:#333639;font-weight:700;overflow:hidden}.avatar img{width:100%;height:100%;display:block;object-fit:cover}.action.delete:hover{color:#f4212e}
 .main{border:solid var(--line);border-width:0 1px;min-height:100vh;min-width:0}
 .header{display:none}
 .tabs{display:flex;position:sticky;top:0;z-index:2;background:#000c;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
