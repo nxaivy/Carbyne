@@ -1,4 +1,5 @@
 name: Website — build and deploy to GitHub Pages
+# Keep this workflow as the deployment entry point for the current social site.
 
 on:
   push:
