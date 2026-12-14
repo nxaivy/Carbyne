@@ -1,6 +1,6 @@
 :root{color-scheme:dark;--line:#2f3336;--muted:#71767b;--text:#e7e9ea;--blue:#1d9bf0}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{max-width:100%;overflow-x:clip}body{margin:0;max-width:100%;overflow-x:clip;background:#000;color:var(--text);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html{max-width:100%;overflow-x:clip}body{margin:0;max-width:100%;overflow-x:clip;overflow-y:hidden;background:#000;color:var(--text);font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--blue)}
 .lucide{width:20px;height:20px;flex:none}
