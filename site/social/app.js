@@ -8,8 +8,9 @@ const closeMobileMenu=()=>{document.body.classList.remove("menu-open");menuButto
 menuButton?.addEventListener("click",()=>{document.body.classList.add("menu-open");menuButton.setAttribute("aria-expanded","true")});
 document.querySelector(".scrim")?.addEventListener("click",closeMobileMenu);
 $("content").addEventListener("click",e=>{const button=e.target.closest('button[data-action="delete"]');if(!button)return;e.preventDefault();e.stopImmediatePropagation();act("delete",button.dataset.id)},true);
-document.querySelector(".left")?.addEventListener("click",e=>{if(e.target.closest("button,a"))closeMobileMenu()});
+
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMobileMenu()});
+document.addEventListener("click",e=>{if(e.target.closest(".left button[data-view],.left button[data-static],.left #jumpCompose,.left #accountButton"))closeMobileMenu()});
 
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
