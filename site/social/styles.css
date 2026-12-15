@@ -265,6 +265,7 @@ body.app-ready .intro-screen{opacity:0;visibility:hidden;pointer-events:none}
 /* Version 26M12D14H — attachment media has no bubble frame or border */
 .message-bubble:has(.message-media),
 .message-bubble:has(.message-audio),
+.message-bubble:has(.voice-note),
 .message-bubble:has(.message-file){
   padding:0!important;
   border:0!important;
@@ -322,3 +323,5 @@ body.app-ready .intro-screen{opacity:0;visibility:hidden;pointer-events:none}
 }
 .voice-note-speed:hover{opacity:1}
 @media(max-width:420px){.voice-note{width:min(270px,calc(78vw - 8px));min-width:190px}}
+
+.message-bubble:has(.voice-note){padding:0!important;background:transparent!important}
