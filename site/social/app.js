@@ -39,13 +39,14 @@ if(action==="follow"){const {data}=await db.from("social_follows").select("follo
 if(action==="reply"){replyPost=id;$("replyBody").value="";$("replyError").textContent="";$("replyModal").hidden=false;return}
 if(action==="share"){await navigator.clipboard.writeText(location.origin+"/?post="+id);note("Post link copied.")}
 if(action==="delete"){
-if(!confirm("Delete this post? This cannot be undone."))return;
-const {data:deleted,error}=await db.from("social_posts").delete().eq("id",id).eq("author_id",session.user.id).select("id").maybeSingle();
-if(error)throw error;
-if(!deleted?.id)throw new Error("The server did not confirm deletion. The post is still on the server; check that you're signed into the account that created it.");
+const {data:authData,error:authError}=await db.auth.getUser();
+if(authError)throw authError;
+if(!authData?.user?.id||authData.user.id!==session.user.id)throw new Error("Your session expired. Sign in again before deleting.");
+const {error:deleteError}=await db.from("social_posts").delete().eq("id",id).eq("author_id",authData.user.id);
+if(deleteError)throw deleteError;
 const {data:remaining,error:verifyError}=await db.from("social_posts").select("id").eq("id",id).maybeSingle();
 if(verifyError)throw verifyError;
-if(remaining)throw new Error("The post still exists on the server, so Carbyne kept it visible. Try again.");
+if(remaining)throw new Error("The server still has this post. Nothing was removed from your feed.");
 note("Post permanently deleted.");}
 await loadFeed()}catch(e){note(e.message||"That action failed.")}}
 document.addEventListener("click",e=>{const staticNav=e.target.closest("[data-static]");if(staticNav){e.preventDefault();note(staticNav.dataset.static+" is not available yet.");return}const profileLink=e.target.closest("[data-profile]");if(profileLink){profileId=profileLink.dataset.profile;view="profile";document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.view==="profile"));$("pageTitle").textContent="Profile";$("feedTabs").hidden=true;$("composer").hidden=true;loadFeed();return}const nav=e.target.closest("[data-view]");if(nav){view=nav.dataset.view;profileId=view==="profile"?(session?.user?.id||null):null;document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x===nav));$("pageTitle").textContent=({home:"Home",explore:"Explore",bookmarks:"Bookmarks",profile:"Profile"})[view];$("feedTabs").hidden=view!=="home";$("composer").hidden=view!=="home";loadFeed();return}const tab=e.target.closest("[data-feed]");if(tab){feed=tab.dataset.feed;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("selected",x===tab));loadFeed();return}const a=e.target.closest("[data-action]");if(a){act(a.dataset.action,a.dataset.id);return}const close=e.target.closest("[data-close]");if(close){$(close.dataset.close).hidden=true}});
