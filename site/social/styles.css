@@ -261,3 +261,29 @@ body.app-ready .intro-screen{opacity:0;visibility:hidden;pointer-events:none}
 .message-media{border-radius:12px;max-width:min(230px,100%);max-height:170px}
 .message-bubble:has(img.message-media){padding:0;background:transparent}
 
+
+/* Version 26M12D14H — attachment media has no bubble frame or border */
+.message-bubble:has(.message-media),
+.message-bubble:has(.message-audio),
+.message-bubble:has(.message-file){
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.message-bubble .message-media,
+.message-bubble video.message-media,
+.message-bubble img.message-media,
+.message-bubble .message-audio{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.message-bubble:has(.message-media) a,
+.message-bubble:has(.message-file) a{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
