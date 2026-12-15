@@ -32,7 +32,6 @@ textarea{width:100%;background:none;border:0;outline:0;resize:none;font-size:20p
 .action .lucide{width:18px;height:18px}.action span{display:flex}
 .action:hover{color:var(--blue);background:#1d9bf01a}.action.on[data-action=like]{color:#f91880}.action.on[data-action=like] .lucide{fill:currentColor}
 .action.on[data-action=bookmark]{color:var(--blue)}.action.on[data-action=bookmark] .lucide{fill:currentColor}
-.action.hide:hover{color:#f4212e;background:#f4212e1a}
 .post-menu-wrap{position:relative;display:flex;align-items:center}
 .post-menu{position:absolute;z-index:6;right:0;top:calc(100% - 2px);min-width:148px;padding:5px;background:#16181c;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px #0009}
 .post-menu-item{width:100%;padding:10px 12px;text-align:left;border-radius:6px;color:#f4212e;font-weight:600}
