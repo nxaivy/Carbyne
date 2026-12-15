@@ -287,3 +287,38 @@ body.app-ready .intro-screen{opacity:0;visibility:hidden;pointer-events:none}
   outline:0!important;
   box-shadow:none!important;
 }
+
+/* Version 26M12D14I — native-style voice message player */
+.voice-note{
+  display:flex;align-items:center;gap:11px;
+  width:min(278px,calc(78vw - 12px));min-width:210px;
+  padding:10px 11px;border:0;outline:0;box-shadow:none;
+  border-radius:17px;background:#1c1c1e;color:#f5f5f7;
+}
+.message-line.outgoing .voice-note{background:#0b84ff;color:#fff}
+.voice-note-audio{display:none}
+.voice-note-play{
+  display:grid;place-items:center;flex:none;
+  width:36px;height:36px;border:0;border-radius:50%;
+  background:#f5f5f7;color:#1c1c1e;
+}
+.message-line.outgoing .voice-note-play{background:#fff;color:#0b84ff}
+.voice-note-play .lucide{width:17px;height:17px;fill:currentColor;stroke-width:1.5}
+.voice-note-main{flex:1;min-width:0;display:grid;gap:5px}
+.voice-note-wave{
+  height:25px;display:flex;align-items:center;justify-content:space-between;
+  gap:2px;min-width:0;cursor:pointer;outline:none;touch-action:pan-y;
+}
+.voice-note-wave span{
+  display:block;flex:1;min-width:2px;max-width:3px;height:var(--bar);
+  border-radius:3px;background:currentColor;opacity:.38;
+}
+.voice-note-wave span:nth-child(-n+1){opacity:.95}
+.voice-note-wave:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+.voice-note-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;line-height:1;color:currentColor;opacity:.78;font-variant-numeric:tabular-nums}
+.voice-note-speed{
+  flex:none;padding:4px 2px;color:inherit;font-size:12px;font-weight:650;
+  letter-spacing:-.2px;opacity:.9;
+}
+.voice-note-speed:hover{opacity:1}
+@media(max-width:420px){.voice-note{width:min(270px,calc(78vw - 8px));min-width:190px}}
