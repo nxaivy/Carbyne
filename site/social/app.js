@@ -67,7 +67,7 @@ async function setupCallPeer(){
  const c=activeCall;
  c.pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});
  c.localStream.getTracks().forEach(track=>c.pc.addTrack(track,c.localStream));
- c.pc.onicecandidate=event=>{if(event.candidate&&activeCall===c)sendCallSignal("ice",event.candidate.toJSON()).catch(e=>note(e.message||"Couldn't send call network data."))};
+ c.signalReady=false;c.queuedIce=[];c.pc.onicecandidate=event=>{if(!event.candidate||activeCall!==c)return;const candidate=event.candidate.toJSON();if(!c.signalReady)c.queuedIce.push(candidate);else sendCallSignal("ice",candidate).catch(e=>note(e.message||"Call signaling failed."))}
  c.pc.ontrack=event=>{
   if(activeCall!==c)return;
   c.remoteStream=event.streams[0]||new MediaStream([event.track]);
@@ -98,6 +98,7 @@ async function startCall(mode,peerId){
   await setupCallPeer();
   const offer=await activeCall.pc.createOffer();await activeCall.pc.setLocalDescription(offer);
   await sendCallSignal("offer",{mode,sdp:activeCall.pc.localDescription.toJSON()});
+  activeCall.signalReady=true;for(const candidate of activeCall.queuedIce.splice(0))await sendCallSignal("ice",candidate);
   callOverlay("calling","Calling…");
  }catch(e){console.error(e);await finishCall("",false);note(e.message||"Couldn't start the call. Check microphone and camera permissions.")}
 }
@@ -111,6 +112,7 @@ async function acceptIncomingCall(){
   await flushCallIce();
   const answer=await c.pc.createAnswer();await c.pc.setLocalDescription(answer);
   await sendCallSignal("answer",{sdp:c.pc.localDescription.toJSON()});
+  c.signalReady=true;for(const candidate of c.queuedIce.splice(0))await sendCallSignal("ice",candidate);
   callOverlay("connecting","Connecting…");
  }catch(e){console.error(e);await finishCall("",true);note(e.message||"Couldn't join the call. Check microphone and camera permissions.")}
 }
