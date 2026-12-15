@@ -311,7 +311,7 @@ body.app-ready .intro-screen{opacity:0;visibility:hidden;pointer-events:none}
 }
 .voice-note-wave span{
   display:block;flex:1;min-width:2px;max-width:3px;height:var(--bar);
-  border-radius:3px;background:currentColor;opacity:.38;
+  border-radius:3px;background:linear-gradient(to right,currentColor 0 var(--progress,0%),color-mix(in srgb,currentColor 38%,transparent) var(--progress,0%) 100%);opacity:.9;
 }
 .voice-note-wave span:nth-child(-n+1){opacity:.95}
 .voice-note-wave:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
