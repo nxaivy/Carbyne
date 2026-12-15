@@ -12,6 +12,8 @@
         b.setAttribute("aria-label", action);
         row.append(b); // X order: reply, like, bookmark, share
       }
+      const menu = row.querySelector(".post-menu-wrap");
+      if (menu) row.append(menu);
     });
     if (document.querySelector("i[data-lucide]")) lucide.createIcons();
   }
